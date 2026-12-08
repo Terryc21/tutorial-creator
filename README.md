@@ -199,7 +199,8 @@ Pull requests welcome. For anything substantial, open a Discussion first.
 [**bug-prospector**](https://github.com/Terryc21/bug-prospector): hunt for bugs before a release ·
 [**workflow-audit**](https://github.com/Terryc21/workflow-audit): trace SwiftUI behavior ·
 [**unforget**](https://github.com/Terryc21/unforget): a one-file list of deferred work ·
-[**radar-suite**](https://github.com/Terryc21/radar-suite): six skills tracing user paths ·
+[**time-bomb**](https://github.com/Terryc21/time-bomb): Swift code that crashes on aged data ·
+[**ui-enhancer**](https://github.com/Terryc21/ui-enhancer): screen-by-screen SwiftUI review ·
 [**prompter**](https://github.com/Terryc21/prompter): rewrite prompts before running them ·
 [**skill-reviewer**](https://github.com/Terryc21/skill-reviewer): candid reviews of other skills
 
