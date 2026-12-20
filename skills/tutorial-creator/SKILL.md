@@ -4,7 +4,7 @@ description: Generate annotated code reading tutorials from your own codebase, w
 license: Apache-2.0
 metadata:
   version: "2.1.2"
-  author: "Terry Nyberg, Coffee & Code LLC"
+  author: "Terry Nyberg, Dark Roast Coding LLC"
 ---
 
 # tutorial-creator
