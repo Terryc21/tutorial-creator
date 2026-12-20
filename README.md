@@ -228,7 +228,7 @@ Pull requests welcome. For anything substantial, open a Discussion first.
   [its own repo](https://github.com/Terryc21/prompter), and the repo was renamed to match
   the skill. Old links still redirect.
 
-**Terry Nyberg**, [Coffee & Code LLC](https://stuffolio.app/). If this helped you get
+**Terry Nyberg**, [Dark Roast Coding LLC](https://darkroastcoding.com/). If this helped you get
 fluent on a real codebase, [a coffee](https://buymeacoffee.com/stuffolio) is appreciated,
 though a note about how it went on a non-Swift project is worth more.
 
