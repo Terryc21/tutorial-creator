@@ -228,10 +228,12 @@ Pull requests welcome. For anything substantial, open a Discussion first.
   [its own repo](https://github.com/Terryc21/prompter), and the repo was renamed to match
   the skill. Old links still redirect.
 
+<p>
 <a href="https://darkroastcoding.com/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/dark-roast-coding-logo-dark.png">
   <img src=".github/assets/dark-roast-coding-logo-light.png" width="96" alt="Dark Roast Coding logo">
 </picture></a>
+</p>
 
 **Terry Nyberg**, [Dark Roast Coding LLC](https://darkroastcoding.com/). If this helped you get
 fluent on a real codebase, [a coffee](https://buymeacoffee.com/stuffolio) is appreciated,
