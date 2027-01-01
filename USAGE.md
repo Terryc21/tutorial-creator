@@ -59,6 +59,7 @@ The old version 1.1 form still works and behaves like choosing "topic + file":
 | Be walked through the choices | `/tutorial-creator:tutorial-creator` |
 | Write about a topic in a file I've picked | `/tutorial-creator:tutorial-creator <topic> <file>` |
 | Write about a topic, let the skill find the file | `--mode learn`, then pick **[c]** |
+| Learn from what I just built or fixed | Say "make me a tutorial from this session" |
 | Write about a word I keep getting wrong | `--mode learn`, then pick **[e]** |
 | Turn a file into an article for other people | `--mode audience` |
 | Be quizzed on what I've learned | `vocab review` |
@@ -81,7 +82,8 @@ You don't need a topic and a file ready. Pick whichever of these matches your si
 | **[c] Just a topic** | You know the topic; let the skill find a good file |
 | **[d] A question** | You're stuck ("why does my fetch return nothing?") |
 | **[e] Something I'm confused about** | Show me what I keep getting wrong, and teach that |
-| **[f] Notes I've collected** | A doc, post, video, or past session you want to pull together |
+| **[f] Notes I've collected** | A web page, a document, or text you paste in, such as a video transcript |
+| **[g] This session** | You just built or fixed something with Claude and want to understand it |
 
 **How [c] picks a file.** It looks for a file that teaches well, not the file with the
 most examples: a short file with two clear cases beats a long one with twelve scattered
@@ -95,6 +97,12 @@ asks which one you meant rather than guessing and writing the wrong lesson.
 **How [e] uses your mistakes.** It reads the words you've been getting wrong and builds
 the lesson around one of them. The opening quiz targets the exact part you've been
 missing.
+
+**How [g] uses your session.** It looks back over the conversation you're in, lists up to
+five things worth teaching, and you pick one. The lesson uses the code as it is in your files
+now, and starts with a short note on what happened. You can also just ask: "make me a
+tutorial from this session." It can't see your other sessions. If a long conversation has
+been summarized, it tells you and works from what's left.
 
 ---
 
@@ -242,7 +250,7 @@ If you'd rather not build on it:
 
 - **Start over completely:** delete or rename `.claude/tutorial-config.yaml`,
   `PROGRESS.md`, and `vocabulary.yaml`. The skill treats the project as brand new.
-- **Choose this lesson's topic yourself:** with starts **[b]**, **[c]**, and **[f]**, you
+- **Choose this lesson's topic yourself:** with starts **[b]**, **[c]**, **[f]**, and **[g]**, you
   pick what to learn instead of following the planned order. The skill still records the
   lesson afterwards.
 

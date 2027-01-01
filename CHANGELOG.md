@@ -4,13 +4,18 @@ All notable changes to `tutorial-creator` are documented here. This project adhe
 
 ## [Unreleased]
 
+## [2.2.0] — 2027-01-01
+
 ### Added
 
+- **Lessons from the session you're in.** Ask for "a tutorial from this session", or pick `[g] This session` from the menu. The skill looks back over the conversation, lists up to five things worth teaching, and writes a lesson on the one you pick. It teaches the code as it is in your files now, leaves passwords and keys out, and says so if part of the conversation is no longer available.
 - **Codex support.** The skill documents Codex installation and `$tutorial-creator` invocation while sharing the existing learning-history paths with Claude Code.
 
 ### Changed
 
 - **The README has simpler install steps**, with one block to copy for each way to install: inside Claude Code, from a terminal, or by cloning from GitHub. Cloning no longer needs a separate link step, and the Codex steps use the folder Codex now documents, `~/.agents/skills`.
+- **The README is easier for beginners.** It says exactly what to type for a first lesson, lists everything a lesson can be made from, and explains near the top that lessons build on each other.
+- **The menu no longer offers "past session" under `[f]`**, because that choice never read one. It now says what it accepts: a web page, a document, or pasted text.
 
 ## [2.1.2] — 2026-09-30
 

@@ -224,7 +224,7 @@ graded_at: null                         # ISO timestamp of self-grade entry
 - `schema_version`: `2` for v2.0.
 - `session_id`: ISO-8601 timestamp with `:` replaced by `-` (filesystem-safe).
 - `mode`: which gateway path was taken.
-- `entry`: which entry point under that path. Use the design-doc letter (`a`-`f`) or the human-readable name (`daily-progression`, `topic+file`, `topic-only`, `question-led`, `gap-driven`, `external-source`).
+- `entry`: which entry point under that path. Use the design-doc letter (`a`-`g`) or the human-readable name (`daily-progression`, `topic+file`, `topic-only`, `question-led`, `gap-driven`, `external-source`, `this-session`).
 - `gap_term`: only populated when `entry == gap-driven`. Otherwise omit (yaml `null`).
 - `file`: source file annotated, when applicable. Empty for synthesized examples.
 - `day_number`: integer (whole or half-step like `7.5`). Rewritten by `renumber` when that session's tutorial is the file being renamed.

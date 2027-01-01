@@ -5,8 +5,8 @@
 **Understand the code in your own project, including the code AI wrote for you.**
 
 tutorial-creator is a free skill for [Claude Code](https://claude.com/claude-code). You choose
-something to learn from, such as a file in your project or a web page, and it writes you a
-lesson. For your own code, the lesson explains what each line does and why it's written that
+something to learn from, such as the session you just finished, a file in your project, or a web
+page, and it writes you a lesson. For your own code, the lesson explains what each line does and why it's written that
 way, with short quizzes to check whether it stuck.
 
 **Your lessons build on each other.** They're numbered in order, and the skill keeps track of
@@ -129,25 +129,27 @@ Start it with `$tutorial-creator`. For one project only, link it into that proje
 
 ## Your first lesson
 
-1. Open Claude Code in your project and start the skill.
-2. The first time, it asks a few setup questions: which project, where to save lessons, your
+The easiest way to start is with work you just did. At the end of a Claude Code session, type:
+
+```text
+Make me a tutorial from this session
+```
+
+1. The first time, it asks a few setup questions: which project, where to save lessons, your
    language, and how experienced you are.
-3. Pick **"Write a tutorial for myself"**, then **"Topic + file"**.
-4. Tell it what you want to understand and which file to use. For example: "how this screen saves
-   data" and `SettingsView.swift`.
+2. It lists the things from your session worth learning, such as a bug you fixed or code Claude
+   wrote for you.
+3. Pick one. About ten minutes later you have a lesson.
 
-A file Claude just wrote or changed for you is a good first choice, especially if you couldn't
-explain it to someone else. If you don't know the file's name, ask Claude "which files did you
-change in this session?"
-
-About ten minutes later you have a lesson. You can also skip the menu and ask in plain words,
-like "make me a tutorial from `SettingsView.swift`."
+If you'd rather use a menu, start the skill with `/tutorial-creator:tutorial-creator` and pick
+**"Write a tutorial for myself"**. It asks where the lesson should start.
 
 ### What you can make a lesson from
 
 | You have | What to give it |
 |:--|:--|
-| **A file in your project** | The file's name and what you want to understand about it |
+| **A session you're in now** | Say "this session". It finds what's worth teaching and you choose |
+| **A file in your project** | The file's name and what you want to understand, such as `SettingsView.swift` and "how this screen saves data" |
 | **A topic, but no file** | The topic, such as "error handling". It looks through your project for a good example |
 | **A question** | The question, such as "why does my list show up empty?" |
 | **A web page** | The page's address (URL): an article, official documentation, or a Stack Overflow answer |
@@ -238,7 +240,7 @@ Prefer your own pace? Export the same words as flashcards and study however you 
 
 | | |
 |:--|:--|
-| **Write a lesson** | From a file, a topic, a question, a web page, a document, or pasted text. See [the full list](#what-you-can-make-a-lesson-from) |
+| **Write a lesson** | From this session, a file, a topic, a question, a web page, a document, or pasted text. See [the full list](#what-you-can-make-a-lesson-from) |
 | **Track your vocabulary** | Add words, get quizzed, merge duplicates, and see your gaps |
 | **Pull in new words** | Give it a web page, a file, or your current Claude Code session. It drafts a definition for each term worth keeping and asks before saving |
 | **Make flashcards** | A deck for Anki (a popular flashcard app), cards to print and cut out, or plain text |

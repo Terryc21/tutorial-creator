@@ -1,9 +1,9 @@
 ---
 name: tutorial-creator
-description: Generate annotated code reading tutorials from your own codebase, with line-by-line explanations and a quiz. Also keeps a vocabulary of terms you've learned (add, quiz, find gaps, export as flashcards), shows your learning progress, and helps you write about what you've learned for other readers as a Reddit post, blog post, book chapter, or documentation.
+description: Generate annotated code reading tutorials from your own codebase or from the current session, with line-by-line explanations and a quiz. Also keeps a vocabulary of terms you've learned (add, quiz, find gaps, export as flashcards), shows your learning progress, and helps you write about what you've learned for other readers as a Reddit post, blog post, book chapter, or documentation.
 license: Apache-2.0
 metadata:
-  version: "2.1.2"
+  version: "2.2.0"
   author: "Terry Nyberg, Dark Roast Coding LLC"
 ---
 
@@ -11,7 +11,7 @@ metadata:
 
 Three surfaces, gateway-mediated:
 
-- **`tutorial`** — generate a lesson (six writing-to-learn entries, five audience-facing entries)
+- **`tutorial`** — generate a lesson (seven writing-to-learn entries, five audience-facing entries)
 - **`vocab`** — manage vocabulary independent of lesson generation
 - **`status`** — inspect your learning state (read-only dashboard)
 
@@ -55,7 +55,7 @@ This skill also supports Codex. In Codex, invoke it as `$tutorial-creator`; rend
 
 Every invocation runs through this dispatch:
 
-0. **Resolve the project root** (NEW in this revision). Run `## Project resolution` first to determine which `.claude/tutorial-config.yaml` this invocation should read or write to. The resolved path becomes `$PROJECT_ROOT` for the rest of the invocation; all subsequent file operations described in this document use `$PROJECT_ROOT/.claude/`, `$PROJECT_ROOT/{tutorials_dir}/`, etc. Steps 1–4 below assume this has run.
+0. **Resolve the project root** (NEW in this revision). Run `## Project resolution` first to determine which `.claude/tutorial-config.yaml` this invocation should read or write to. The resolved path becomes `$PROJECT_ROOT` for the rest of the invocation; all subsequent file operations described in this document use `$PROJECT_ROOT/.claude/`, `$PROJECT_ROOT/{tutorials_dir}/`, etc. Steps 1–5 below assume this has run.
 1. **Read `--mode` flag if present.** If set, echo it back to the user as a one-line confirmation, then jump directly to that surface or path. Skip the gateway question. Mode values: `learn`, `audience`, `vocab`, `status`. Any other value (including `both`, which earlier drafts listed but never specified): say `Unknown mode "<value>". Valid modes: learn, audience, vocab, status.` and stop — do not guess a surface or silently fall through to the gateway.
 2. **Else, recognize first-positional subcommand keywords.** If the first positional arg is one of:
    - `tutorial` → tutorial surface (Path 1 unless `--mode audience` follows)
@@ -67,7 +67,8 @@ Every invocation runs through this dispatch:
    - `forget` → registry route (see `## Project resolution` § `forget` command). Requires one positional arg: `<path>`
    Route directly. Skip the gateway question.
 3. **Else, parse two-positional legacy form.** If the user invoked with two positional args matching `<topic> <source>` AND the source is an existing file in the project, treat as **entry [b] legacy path** — produce a v1.1-shaped tutorial. This preserves the v1.1 invocation contract for users who haven't seen the v2 changes.
-4. **Else, ask the gateway question.** Present the four-option menu (below). Route based on answer.
+4. **Else, recognize a request for a lesson from the current session.** If the user asks for a tutorial or lesson from "this session", "what we just did", or similar, in plain words or as the argument, go to Entry [g] (This session). Skip the gateway question and the entry-point question.
+5. **Else, ask the gateway question.** Present the four-option menu (below). Route based on answer.
 
 ### Gateway question
 
@@ -82,7 +83,7 @@ What do you want to do?
 [4] Inspect my learning state         (see my progress and what I'm forgetting)
 ```
 
-- **Answer [1]** → tutorial surface, Path 1 (writing-to-learn). Ask the entry-point question (six options; see `## Tutorial surface — entry points`).
+- **Answer [1]** → tutorial surface, Path 1 (writing-to-learn). Ask the entry-point question (seven options; see `## Tutorial surface — entry points`).
 - **Answer [2]** → tutorial surface, Path 2 (audience-facing). Load `AUDIENCE.md` and run the Path 2 routing flow (entry-point question, audience question, honest-machine opt-in, length budget, venue selection, then handoff to the chosen `venues/<name>.md`).
 - **Answer [3]** → vocab surface (load `VOCAB.md`).
 - **Answer [4]** → status surface (load `STATUS.md`).
@@ -116,7 +117,8 @@ Where does the lesson start?
 [c] Topic only              — I have a topic, find the best file
 [d] Question                — I'm stuck on something specific
 [e] Gap-driven              — show me my "confused" vocabulary, pick from there
-[f] Notes & synthesis       — from a doc, post, video, or past session
+[f] Notes & synthesis       — from a web page, a document, or text I paste
+[g] This session            — from what we just worked on
 ```
 
 After gateway answer = [2] (audience-facing), ask:
@@ -142,7 +144,7 @@ The full procedure for each Path 2 entry, the venue handoff payload schema, the 
 
 ### Implementation status
 
-**All six writing-to-learn entries are implemented** (Phases 3abc + 3def):
+**All seven writing-to-learn entries are implemented:**
 
 - **[a] daily progression** — see `## Entry [a] — Daily progression`
 - **[b] topic + file** — see `## Entry [b] — Tutorial Format (topic + file)` (this is also the legacy v1.1 path)
@@ -150,6 +152,7 @@ The full procedure for each Path 2 entry, the venue handoff payload schema, the 
 - **[d] question-led** — see `## Entry [d] — Question-led`
 - **[e] gap-driven** — see `## Entry [e] — Gap-driven`
 - **[f] external source** — see `## Entry [f] — External source`
+- **[g] this session** — see `## Entry [g] — This session`
 
 **All five audience-facing entries are implemented** (Phase 7); all six venue templates are shipped:
 
@@ -664,6 +667,48 @@ The "What the source leaves out" section is non-negotiable. If the user can't th
 
 If the user pastes content longer than ~50,000 characters, suggest they save it to a local file first and pass the file path instead. Long inline pastes consume the context window and reduce the skill's ability to reason about the user's codebase.
 
+## Entry [g] — This session
+
+Use when the user wants a lesson from the coding session they are in now: code Claude just wrote, a bug they just fixed, a decision they just made. The session tells you *what is worth teaching*; the code on disk is *what gets taught*.
+
+### Procedure
+
+1. **Read config, PROGRESS.md, and vocabulary.yaml.** Same as Entry [b] § "Before Writing" steps 1-3.
+2. **Look back over the session.** Use the conversation already in your context. Collect files created or changed, bugs and their fixes, decisions and their reasons, and anything the user asked about or said they didn't follow. Leave out the use of this skill itself (menus, setup answers, earlier lessons it wrote).
+   - **Nothing to teach** (the skill is the first thing in the session, or the session touched no code and explained no concept): say so and stop. Don't invent a topic.
+     ```
+     There isn't anything in this session to build a lesson from yet.
+     Pick another starting point: [b] topic + file, [c] topic only, [d] question.
+     ```
+   - **Earlier parts are gone** (the conversation was summarized or compacted): say so in one line before the list in step 3, and work only from what you can still see plus the files on disk. Don't rebuild missing exchanges from memory.
+   - **The user means a different session:** you can't see it from here. Ask them to open that session and run the skill there, or to save it as a text file and use Entry [f] with the file path.
+3. **Offer 1-5 lessons.** One lesson teaches one concept. For each candidate show the concept, what happened, the file, and its vocabulary status if it has one. Put the best one first: prefer what the user was confused by, then a bug that was fixed, then new code. Skip concepts already `mastered` unless the user asked about them.
+   ```
+   From this session, I could teach:
+
+     [1] Mutable default arguments   the bug where two carts shared items   cart.py
+     [2] Dataclass fields            how the fix was written                cart.py   (confused)
+
+   Which one? [1-2 / something else from this session / cancel]
+   ```
+4. **Read the file as it is on disk now.** The session may show older versions of the code. Annotate the current version. Where the lesson compares before and after, take the "before" from text that is visible in the session or from version control, and label it as the old version. If neither has it, describe the change in words and don't reconstruct the code.
+5. **Generate in Entry [b]'s format** with the chosen concept as topic and the chosen file as source, with these differences:
+   - **Header source line:** ``*Source: this session (<date>), `[file path]` ([scope description])*``
+   - **What Happened** (new section, right after What You'll Learn): 2-5 sentences on what the user was doing, what went wrong or was decided, and how it ended. Say "Claude wrote" or "you changed" only where the session shows who did it.
+   - **Common Mistakes:** if the session contains a real mistake about this concept, list it first and say that it happened here.
+   - **No file for the concept** (a command, a configuration choice, a concept that was only discussed): title the code section "From the Session" and annotate the exact command or snippet from the session. If there is no snippet either, offer Entry [c] with the concept as its topic.
+6. **Before and after writing:** follow Entry [b] § "Before Writing (pre-write hook)" and § "After Writing", including the gap analysis, with two differences: each new term's `notes` is `"First seen: Day N -- Source: session, <date>"`, and the session yaml has `entry: this-session`. For a lesson with no file, `first_encountered.source_file` and the session yaml's `file` are empty.
+7. **Offer the rest.** If step 3 listed other candidates, name them in one line and ask whether to write the next one. Don't start it without a yes.
+
+### Honesty rules
+
+- **The code wins over the conversation.** If something said earlier in the session, including by Claude, doesn't match what the code does, teach what the code does and tell the user about the mismatch.
+- **Keep what happened separate from what you infer.** If the session doesn't show why something was done, write that the reason wasn't stated.
+
+### Private content
+
+A session can hold things that don't belong in a saved lesson. Never copy passwords, API keys, tokens, or personal details into the tutorial, the vocabulary, or PROGRESS.md. Replace them with a placeholder such as `<API_KEY>`, and tell the user that you did.
+
 ## Vocab surface
 
 Routes to `VOCAB.md`. **Fully implemented.** Subcommands:
@@ -733,7 +778,7 @@ Before any tutorial generation writes a file, the skill runs the **pre-write hoo
 
 After tutorial generation writes successfully:
 
-1. **Populate session record.** Set `output` to the generated tutorial's relative path. Set `vocab_added` from the file, not from intent: read `{tutorials_dir}/vocabulary.yaml` back and list, deduped, the terms this generation added that are present with every Schema 2 required field. Never log a term the file doesn't contain. If any term the generation should have saved is missing or incomplete, name each one to the user (`Not saved to vocabulary.yaml: <terms>`) and still write the session yaml in step 2, so the generation can be undone. Set `progress_updated` to whether PROGRESS.md was modified (always true for Path 1 entries [a]-[f]; Path 2 doesn't run this hook, per `AUDIENCE.md`).
+1. **Populate session record.** Set `output` to the generated tutorial's relative path. Set `vocab_added` from the file, not from intent: read `{tutorials_dir}/vocabulary.yaml` back and list, deduped, the terms this generation added that are present with every Schema 2 required field. Never log a term the file doesn't contain. If any term the generation should have saved is missing or incomplete, name each one to the user (`Not saved to vocabulary.yaml: <terms>`) and still write the session yaml in step 2, so the generation can be undone. Set `progress_updated` to whether PROGRESS.md was modified (always true for Path 1 entries [a]-[g]; Path 2 doesn't run this hook, per `AUDIENCE.md`).
 2. **Write the session yaml** to `.claude/tutorial-sessions/<session_id>.yaml`.
 3. **Prune old sessions** (retention rule below).
 
@@ -966,3 +1011,4 @@ The phases below describe how v2.0 was built incrementally. See `CHANGELOG.md` a
 | 8a | Polish, CHANGELOG, v2.0.0 release | ✅ shipped |
 | 8b | Entry demo bundles under `examples/v2-entry-demos/` | ⏳ follow-up |
 | 9 | `vocab ingest` (batch vocabulary extraction from any source), `vocab flashcards` (Markdown/Anki/print-PDF export), `--source`/`--date` filtering on `vocab list`/`vocab flashcards`, `use_case` field on Schema 2 | ✅ shipped (2026-08-31) |
+| 10 | Writing-to-learn entry [g] this session | ✅ shipped (2.2.0) |
