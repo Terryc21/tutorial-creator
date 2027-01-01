@@ -4,10 +4,14 @@
 
 **Understand the code in your own project, including the code AI wrote for you.**
 
-tutorial-creator is a free skill for [Claude Code](https://claude.com/claude-code). Point it at
-a file in your project and it writes you a lesson about that file: what each line does, why it's
-written that way, and a short quiz to check whether it stuck. It remembers what you've learned
-from one lesson to the next, and notices when you're stuck.
+tutorial-creator is a free skill for [Claude Code](https://claude.com/claude-code). You choose
+something to learn from, such as a file in your project or a web page, and it writes you a
+lesson. For your own code, the lesson explains what each line does and why it's written that
+way, with short quizzes to check whether it stuck.
+
+**Your lessons build on each other.** They're numbered in order, and the skill keeps track of
+what you've already learned. If a lesson about your code depends on an idea you haven't been
+taught, it offers to write a short extra lesson to fill that gap.
 
 It works with Swift, TypeScript, Python, and Rust, and it also runs in [Codex](#codex).
 
@@ -129,10 +133,31 @@ Start it with `$tutorial-creator`. For one project only, link it into that proje
 2. The first time, it asks a few setup questions: which project, where to save lessons, your
    language, and how experienced you are.
 3. Pick **"Write a tutorial for myself"**, then **"Topic + file"**.
-4. Point it at a file you've worked on recently, ideally one you couldn't fully explain.
+4. Tell it what you want to understand and which file to use. For example: "how this screen saves
+   data" and `SettingsView.swift`.
+
+A file Claude just wrote or changed for you is a good first choice, especially if you couldn't
+explain it to someone else. If you don't know the file's name, ask Claude "which files did you
+change in this session?"
 
 About ten minutes later you have a lesson. You can also skip the menu and ask in plain words,
-like "make me a tutorial from this file."
+like "make me a tutorial from `SettingsView.swift`."
+
+### What you can make a lesson from
+
+| You have | What to give it |
+|:--|:--|
+| **A file in your project** | The file's name and what you want to understand about it |
+| **A topic, but no file** | The topic, such as "error handling". It looks through your project for a good example |
+| **A question** | The question, such as "why does my list show up empty?" |
+| **A web page** | The page's address (URL): an article, official documentation, or a Stack Overflow answer |
+| **A document on your computer** | Where the file is: notes, a saved page, or a PDF |
+| **Some other text** | Paste it in: a video transcript, or part of a chat you want to learn from |
+| **No idea where to start** | Nothing. It suggests the next topic in a planned order for your language |
+
+For a web page, document, or pasted text, pick **"Notes & synthesis"** in the menu. The lesson
+covers what the source says, what it leaves out, and where the same ideas show up in your own
+code.
 
 **New to skills?** A skill is a set of written instructions that Claude Code knows how to
 follow. You don't need to memorize any commands. This one walks you through every choice.
@@ -179,7 +204,7 @@ ship. For finding bugs, see [my other skills](#more-from-me).
 
 ![tutorial-creator checking lesson 16 for ideas it used but never taught, and proposing two new lessons to fill the gaps](images/tutorial-creator-gap-analysis.png)
 
-After writing a lesson, the skill asks itself: *did this lean on anything I haven't taught yet?*
+After writing a lesson about your code, the skill asks itself: *did this lean on anything I haven't taught yet?*
 
 That screenshot is real. After writing lesson 16, it found two ideas the lesson assumed but had
 never covered. It proposed adding them as lessons 9.5 and 15.5, so they slot in without
@@ -213,9 +238,9 @@ Prefer your own pace? Export the same words as flashcards and study however you 
 
 | | |
 |:--|:--|
-| **Write a lesson** | Start from a topic, a file, a question, something you're confused about, or notes you've collected |
+| **Write a lesson** | From a file, a topic, a question, a web page, a document, or pasted text. See [the full list](#what-you-can-make-a-lesson-from) |
 | **Track your vocabulary** | Add words, get quizzed, merge duplicates, and see your gaps |
-| **Pull in new words** | Point it at a web page, a file, or your current conversation. It drafts a definition for each term worth keeping and asks before saving |
+| **Pull in new words** | Give it a web page, a file, or your current Claude Code session. It drafts a definition for each term worth keeping and asks before saving |
 | **Make flashcards** | A deck for Anki (a popular flashcard app), cards to print and cut out, or plain text |
 | **Show your progress** | A summary of where you are. Looking never changes anything |
 | **Help you write for others** | Turn what you've learned into a Reddit post, a blog post, a book chapter, or documentation, each with its own voice |
