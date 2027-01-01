@@ -2,91 +2,155 @@
 
 ![Version](https://img.shields.io/github/v/tag/Terryc21/tutorial-creator?label=version) ![Last commit](https://img.shields.io/github/last-commit/Terryc21/tutorial-creator) ![Stars](https://img.shields.io/github/stars/Terryc21/tutorial-creator?style=flat) ![Issues](https://img.shields.io/github/issues/Terryc21/tutorial-creator) ![License](https://img.shields.io/github/license/Terryc21/tutorial-creator)
 
-**Learn from the code you're already writing.**
+**Understand the code in your own project, including the code AI wrote for you.**
 
-This turns files from your own project into lessons: what each line does, why it's
-written that way, and a short quiz to check whether it stuck. It remembers what you've
-learned, and notices when you're stuck.
+tutorial-creator is a free skill for [Claude Code](https://claude.com/claude-code). Point it at
+a file in your project and it writes you a lesson about that file: what each line does, why it's
+written that way, and a short quiz to check whether it stuck. It remembers what you've learned
+from one lesson to the next, and notices when you're stuck.
 
-Works with Swift, TypeScript, Python, and Rust.
+It works with Swift, TypeScript, Python, and Rust, and it also runs in [Codex](#codex).
 
-*4 min read · full command reference in [USAGE.md](USAGE.md)*
+**[Install](#install)** ·
+**[Your first lesson](#your-first-lesson)** ·
+**[See a real lesson](skills/tutorial-creator/examples/Day16-CapturedSelfStaleness-Annotated.md)** ·
+**[All commands](USAGE.md)** ·
+**[My other skills](#more-from-me)**
 
 ---
 
-## Try it
+## Install
+
+You need [Claude Code](https://code.claude.com/docs/en/setup) first. Then pick **one** of these
+three ways. The first two install the same plugin. The third is for people who want to read the
+files before using them.
+
+### From inside Claude Code
+
+Paste this into the Claude Code prompt:
+
+```text
+/plugin install tutorial-creator --marketplace Terryc21/tutorial-creator
+```
+
+Claude Code may ask you to confirm adding the marketplace (this repo) and to choose where to
+install. Press `y`, then pick **Install for you**.
+
+If Claude Code doesn't accept that command, your copy is probably an older one. Run
+`claude update` in your terminal, start Claude Code again, and retry.
+
+### From your terminal
+
+Paste both lines into your normal terminal window, not into Claude Code:
 
 ```bash
-/plugin marketplace add Terryc21/tutorial-creator
-/plugin install tutorial-creator@tutorial-creator
+claude plugin marketplace add Terryc21/tutorial-creator
+claude plugin install tutorial-creator@tutorial-creator
 ```
 
-Then, in any Claude Code session, type:
+The first line tells Claude Code where to find the plugin, which is this repo. The second
+installs it. If Claude Code was already open, type `/reload-plugins` there or restart it.
 
+### From GitHub, by cloning
+
+This downloads the repo into Claude Code's skills folder. Paste it into your terminal:
+
+```bash
+git clone https://github.com/Terryc21/tutorial-creator ~/.claude/skills/tutorial-creator
 ```
+
+Then restart Claude Code.
+
+### Check that it worked
+
+Type this in Claude Code:
+
+```text
 /tutorial-creator:tutorial-creator
 ```
 
-Or ask in plain words, like "make me a tutorial from this file." Claude Code can start the
-skill on its own when your request matches what it does.
-
-### Codex
-
-Clone the repository and link the skill folder into your personal Codex skills directory:
-
-```bash
-git clone https://github.com/Terryc21/tutorial-creator ~/src/tutorial-creator
-mkdir -p ~/.codex/skills
-ln -s ~/src/tutorial-creator/skills/tutorial-creator ~/.codex/skills/tutorial-creator
-```
-
-Then invoke it in Codex with `$tutorial-creator`.
-
-Pick **"Write a tutorial for myself"**, then **"Topic + file"**, and point it at any file
-you've worked on recently. About ten minutes later you have a real lesson.
+You should see a menu asking what you want to do.
 
 <details>
-<summary><strong>Installing by hand, without the plugin system</strong></summary>
+<summary><strong>Update or remove it</strong></summary>
 
-The skill sits at `skills/tutorial-creator/` inside this repo. Clone the repo somewhere,
-then link that subfolder into your skills folder. Cloning the repo *straight into*
-`~/.claude/skills/tutorial-creator` buries the skill one level too deep and Claude Code
-won't find it.
+If you installed it from inside Claude Code or with `claude plugin install`, run one of these in
+your terminal:
 
 ```bash
-git clone https://github.com/Terryc21/tutorial-creator ~/src/tutorial-creator && ln -s ~/src/tutorial-creator/skills/tutorial-creator ~/.claude/skills/tutorial-creator
+# Update
+claude plugin update tutorial-creator@tutorial-creator
+
+# Remove
+claude plugin uninstall tutorial-creator@tutorial-creator
 ```
 
-For one project only, link into that project's skills folder instead:
+If you cloned it, this updates it. To remove it, delete the
+`~/.claude/skills/tutorial-creator` folder.
 
 ```bash
-mkdir -p /path/to/project/.claude/skills && ln -s ~/src/tutorial-creator/skills/tutorial-creator /path/to/project/.claude/skills/tutorial-creator
+git -C ~/.claude/skills/tutorial-creator pull
 ```
 
-Installed this way, you start it with the shorter `/tutorial-creator`.
-
-For one Codex project only, link the same skill into `/path/to/project/.agents/skills/tutorial-creator`.
+Restart Claude Code afterwards. Removing the skill doesn't touch the lessons it wrote.
 
 </details>
 
-**New to agent skills?** A *skill* is a set of written instructions an agent knows how
-to follow. Type `/tutorial-creator:tutorial-creator` and it asks what you want, then does
-it. In Codex, type `$tutorial-creator`. You don't need to memorize anything. It walks you through every choice.
+<details>
+<summary><strong>Install it for one project only</strong></summary>
+
+In your terminal, go to the project folder and run:
+
+```bash
+claude plugin marketplace add Terryc21/tutorial-creator
+claude plugin install tutorial-creator@tutorial-creator --scope local
+```
+
+</details>
+
+### Codex
+
+Clone the repo and link the skill into your Codex skills folder:
+
+```bash
+git clone https://github.com/Terryc21/tutorial-creator ~/src/tutorial-creator
+mkdir -p ~/.agents/skills
+ln -s ~/src/tutorial-creator/skills/tutorial-creator ~/.agents/skills/tutorial-creator
+```
+
+Start it with `$tutorial-creator`. For one project only, link it into that project's
+`.agents/skills` folder instead.
+
+---
+
+## Your first lesson
+
+1. Open Claude Code in your project and start the skill.
+2. The first time, it asks a few setup questions: which project, where to save lessons, your
+   language, and how experienced you are.
+3. Pick **"Write a tutorial for myself"**, then **"Topic + file"**.
+4. Point it at a file you've worked on recently, ideally one you couldn't fully explain.
+
+About ten minutes later you have a lesson. You can also skip the menu and ask in plain words,
+like "make me a tutorial from this file."
+
+**New to skills?** A skill is a set of written instructions that Claude Code knows how to
+follow. You don't need to memorize any commands. This one walks you through every choice.
 
 ---
 
 ## Why I built it
 
-While building an iOS app with Claude Code, I noticed something uncomfortable: I was
-producing Swift faster than I was learning to *read* it. The code worked. I couldn't
-always have explained it.
+While building an iOS app with Claude Code, I noticed something uncomfortable: I was producing
+Swift faster than I was learning to *read* it. The code worked. I couldn't always have
+explained it.
 
-Tutorials didn't help much. They teach with examples like `let x = 5`, and real projects
-don't look like that. They're full of async work, state, and decisions somebody made
-months ago for reasons nobody wrote down.
+Tutorials didn't help much. They teach with examples like `let x = 5`, and real projects don't
+look like that. They're full of async work, state, and decisions somebody made months ago for
+reasons nobody wrote down.
 
-I didn't want to stop building and go do exercises. I wanted to learn from the code
-already appearing in my own project every day. So I built this.
+I didn't want to stop building and go do exercises. I wanted to learn from the code already
+appearing in my own project every day. So I built this.
 
 ---
 
@@ -99,14 +163,15 @@ Every lesson has the same shape:
 - **The idea:** the pattern in plain terms, before any code
 - **Your actual code, annotated:** line by line, from your project
 - **What goes wrong:** realistic mistakes and how to fix them
-- **Quiz again:** same ideas, one level deeper
+- **Quiz again:** the same ideas, one level deeper
 - **Answers:** worked explanations for both quizzes
 
-Across lessons it also tracks your vocabulary, your scores, and which ideas you've met.
-
 **[Read a real one →](skills/tutorial-creator/examples/Day16-CapturedSelfStaleness-Annotated.md)**
-A production bug where a Mac app's window vanished on save. Three lines of code, and
+It covers a production bug where a Mac app's window vanished on save. Three lines of code, and
 obvious afterwards.
+
+A lesson explains code. It isn't a code review, so it won't tell you whether a file is safe to
+ship. For finding bugs, see [my other skills](#more-from-me).
 
 ---
 
@@ -114,53 +179,46 @@ obvious afterwards.
 
 ![tutorial-creator checking lesson 16 for ideas it used but never taught, and proposing two new lessons to fill the gaps](images/tutorial-creator-gap-analysis.png)
 
-After writing a lesson, the skill asks itself: *did this lean on anything I haven't
-taught yet?*
+After writing a lesson, the skill asks itself: *did this lean on anything I haven't taught yet?*
 
-That screenshot is real. After writing lesson 16, it found two ideas the lesson assumed
-but had never covered, and proposed filling them as lessons 15.5 and 9.5, numbered so they
-slot in without renumbering everything else.
+That screenshot is real. After writing lesson 16, it found two ideas the lesson assumed but had
+never covered. It proposed adding them as lessons 9.5 and 15.5, so they slot in without
+renumbering everything else.
 
-This is the thing that stops the familiar slide where lesson 1 makes sense, lesson 2 is
-survivable, and lesson 3 is incomprehensible. The gap was never in lesson 3.
+Without that check, lesson 1 makes sense, lesson 2 is survivable, and lesson 3 is
+incomprehensible. The gap was never in lesson 3.
 
 ---
 
 ## It quizzes you, and you can't grade yourself
 
-The skill keeps the words you've met and how well you know each one: **new**,
-**reviewing**, **mastered**, or **confused**.
+The skill keeps the words you've met and how well you know each one: **new**, **reviewing**,
+**mastered**, or **confused**.
 
-**You don't set those. You earn them.** Three correct answers in a row to reach mastered.
-If two of your last three answers are wrong or only half right, the word drops to confused.
-`vocab gap` shows what you keep getting wrong, and can build your next lesson around it.
+**You don't set those. You earn them.** Three correct answers in a row moves a word to mastered.
+If two of your last three answers are wrong or only half right, it drops to confused. `vocab gap`
+shows what you keep getting wrong, and can build your next lesson around it.
 
-The one exception: you can move something from mastered back to reviewing when you
-notice you've forgotten it. Getting back means earning it again.
+The one exception: you can move a word from mastered back to reviewing when you notice you've
+forgotten it. Getting back means earning it again.
 
-> Judging your own understanding is the thing people are worst at. A word you *feel*
-> solid on and one you can *define from memory* are not the same, and only the second can
-> be measured.
+> Judging your own understanding is the thing people are worst at. A word you *feel* solid on
+> and one you can *define from memory* are not the same, and only the second can be measured.
 
-Want your own pace instead? Export the same vocabulary as flashcards — a deck for Anki
-(a popular flashcard app), cards you can print and cut out, or plain text — and study
-however you like.
+Prefer your own pace? Export the same words as flashcards and study however you like.
 
 ---
 
 ## What it can do
 
 | | |
-|---|---|
-| **Write a lesson** | Six places to start. See [USAGE.md](USAGE.md) |
-| **Handle your vocabulary** | Add, quiz, merge, and see your gaps |
-| **Pull vocabulary from anywhere** | Point it at a web page, a file, or this conversation. For each term worth keeping, it drafts a definition and a note on when you'd use it, then asks before saving |
-| **Turn vocabulary into flashcards** | Export as an Anki deck, print-ready cards, or plain text, picking terms by where they came from and when |
+|:--|:--|
+| **Write a lesson** | Start from a topic, a file, a question, something you're confused about, or notes you've collected |
+| **Track your vocabulary** | Add words, get quizzed, merge duplicates, and see your gaps |
+| **Pull in new words** | Point it at a web page, a file, or your current conversation. It drafts a definition for each term worth keeping and asks before saving |
+| **Make flashcards** | A deck for Anki (a popular flashcard app), cards to print and cut out, or plain text |
 | **Show your progress** | A summary of where you are. Looking never changes anything |
-
-Plus a second path for **writing to teach** rather than to learn: turn what you've
-learned into a Reddit post, a blog post, a book chapter, or reference documentation, each
-with its own voice.
+| **Help you write for others** | Turn what you've learned into a Reddit post, a blog post, a book chapter, or documentation, each with its own voice |
 
 **[Full command reference →](USAGE.md)**
 
@@ -170,63 +228,113 @@ with its own voice.
 
 All of these are real output from the skill, not samples written by hand.
 
-- **[The opening screen](skills/tutorial-creator/examples/01-Intro-screen-after-invoking-tutorial-creator-at-end-of-a-session.md).** What you see when you start. Everything below is what it produced.
-- **[Lesson 3: a first SwiftUI view](skills/tutorial-creator/examples/Day03-ScoutResultsLookupView-Annotated.md).** Early days. The reader could already read this file, but reading it alone hadn't taught them anything.
-- **[Lesson 16: a closure that read the wrong value](skills/tutorial-creator/examples/Day16-CapturedSelfStaleness-Annotated.md).** Later. A real bug, and everything you'd need to never write it.
-- **[A React hook](skills/tutorial-creator/examples/useDebouncedValue-Annotated.md).** The same lesson shape in TypeScript, showing this isn't Swift-only.
-- **[Lesson 22: checking the whole path](skills/tutorial-creator/examples/Day22-VerifyingTheWholePath-Annotated.md).** Built from two real bugs rather than one file. The code it walks through is a test file that passed both times the bug shipped.
-- **[A print-ready flashcard deck](skills/tutorial-creator/examples/vocab-flashcards-print-example.pdf).** Lesson 3's vocabulary, exported by `vocab flashcards` in its print format. Print it two-sided, cut along the guides, and each card's question lines up with its answer on the flip side. The layout was test-printed and confirmed working on a deck built the same way.
+- **[The opening screen](skills/tutorial-creator/examples/01-Intro-screen-after-invoking-tutorial-creator-at-end-of-a-session.md):**
+  what you see when you start.
+- **[Lesson 3, a first SwiftUI view](skills/tutorial-creator/examples/Day03-ScoutResultsLookupView-Annotated.md):**
+  early days. The reader could already read this file, but reading it alone hadn't taught them
+  anything.
+- **[Lesson 16, a closure that read the wrong value](skills/tutorial-creator/examples/Day16-CapturedSelfStaleness-Annotated.md):**
+  a real bug, and everything you'd need to never write it.
+- **[Lesson 22, checking the whole path](skills/tutorial-creator/examples/Day22-VerifyingTheWholePath-Annotated.md):**
+  built from two real bugs rather than one file. The code it walks through is a test file that
+  passed both times the bug shipped.
+- **[A React hook](skills/tutorial-creator/examples/useDebouncedValue-Annotated.md):** the same
+  lesson shape in TypeScript.
+- **[A printable flashcard deck](skills/tutorial-creator/examples/vocab-flashcards-print-example.pdf):**
+  lesson 3's vocabulary. Print it two-sided, cut along the guides, and each question lines up
+  with its answer on the back.
 
 ---
 
 ## How solid is this?
 
-**Version 2.1.2.** Version 1 was used daily for six months on a real Swift app before the
-version 2 rewrite.
+Version 1 was used daily for six months on a real Swift app before the version 2 rewrite.
 
-**Best supported:** Swift and SwiftUI. Deepest coverage, and all but one of the examples.
+- **Best supported:** Swift and SwiftUI. They have the deepest coverage and all but one of the
+  examples.
+- **Works, less proven:** TypeScript, Python, and Rust. Each has a planned order of topics that
+  works, but the React hook is the only example here that isn't Swift.
+- **Lightly used:** the styles for writing to other readers. They've been tuned, but haven't
+  seen much use beyond my own writing.
 
-**Works, less proven:** TypeScript, Python, and Rust each have a planned order of topics
-that works, but the React hook is the only example here that isn't Swift. The
-writing-to-teach styles have been tuned but haven't seen much use beyond my own writing.
-
-**What would help most:** someone using `vocab review`, the quiz, on a non-Swift project
-for a few weeks. Does quizzing from memory work as well for Python decorators as it does for SwiftUI
-property wrappers? I don't know yet. [Tell me](https://github.com/Terryc21/tutorial-creator/issues) if you try it.
+**What would help most:** someone using the quiz, `vocab review`, on a non-Swift project for a
+few weeks. Does quizzing from memory work as well for Python decorators as it does for SwiftUI
+property wrappers? I don't know yet.
+[Tell me](https://github.com/Terryc21/tutorial-creator/issues) if you try it.
 
 ---
 
 ## Questions and problems
 
-| Where | For |
+- **Something's broken?** Open an [issue](https://github.com/Terryc21/tutorial-creator/issues).
+  That includes install steps that didn't work.
+- **A question, an idea, or "is it meant to do that?"** Start a
+  [discussion](https://github.com/Terryc21/tutorial-creator/discussions).
+
+Pull requests are welcome. For anything substantial, open a discussion first.
+
+---
+
+## More from me
+
+These are my other public repos. They're all free, and most of them came out of building
+[Stuffolio](https://stuffolio.app), a home inventory app for iPhone, iPad, and Mac.
+
+**Find bugs in code you didn't write line by line**
+
+| Skill | What it does |
 |:--|:--|
-| [**Discussions**](https://github.com/Terryc21/tutorial-creator/discussions) | Ideas, questions, "is it meant to do that?", how you're using it. The right place for "I'm not sure this is a bug." |
-| [**Issues**](https://github.com/Terryc21/tutorial-creator/issues) | Something's broken: it crashed, the output was wrong, the install steps didn't work. |
+| [**bug-prospector**](https://github.com/Terryc21/bug-prospector) | Looks for hidden bugs: broken assumptions, unhandled states, and code that has drifted from its intent |
+| [**bug-echo**](https://github.com/Terryc21/bug-echo) | After you fix a bug, finds other places with the same mistake |
+| [**workflow-audit**](https://github.com/Terryc21/workflow-audit) | Follows a task through a SwiftUI app the way a user would, and finds the dead ends |
+| [**time-bomb**](https://github.com/Terryc21/time-bomb) | Finds Swift code that passes every test and crashes weeks later, once the data gets old |
+| [**ui-enhancer**](https://github.com/Terryc21/ui-enhancer) | Reviews one SwiftUI screen at a time, from a screenshot and its code |
+| [**one-star-risk**](https://github.com/Terryc21/one-star-risk) | Sorts your known issues by how likely each is to cost you an App Store rating |
 
-Pull requests welcome. For anything substantial, open a Discussion first.
+**Work better with Claude Code**
+
+| Skill | What it does |
+|:--|:--|
+| [**prompter**](https://github.com/Terryc21/prompter) | Rewrites a prompt for clarity, only when that would help, and shows you first |
+| [**unforget**](https://github.com/Terryc21/unforget) | Keeps everything you put off in one file per project |
+| [**crew-chief**](https://github.com/Terryc21/crew-chief) | Turns one session into a coordinator for your other sessions |
+| [**carry-on**](https://github.com/Terryc21/carry-on) | Hands a session off to a new one without losing work |
+| [**shelf-life**](https://github.com/Terryc21/shelf-life) | Before a big plan, finds which of your rules, notes, and hooks will get in its way |
+
+**Learn, and check what others wrote**
+
+| Skill | What it does |
+|:--|:--|
+| [**lexicon**](https://github.com/Terryc21/lexicon) | Saves unfamiliar terms from a session, file, or web page into glossaries by subject |
+| [**skill-reviewer**](https://github.com/Terryc21/skill-reviewer) | Gives a Claude Code skill a candid review, with file and line numbers |
+| [**inspect-before-install**](https://github.com/Terryc21/inspect-before-install) | Reads a stranger's repo before you run its install command |
+
+**Reference for Swift developers** (nothing to install)
+
+| Repo | What's in it |
+|:--|:--|
+| [**XcodeResources**](https://github.com/Terryc21/XcodeResources) | Guides and cheat sheets from a real iOS and macOS app |
+| [**Xcode-tools**](https://github.com/Terryc21/Xcode-tools) | The 110 command-line tools that ship with Xcode, with examples |
+| [**Xcode and Swift cheat sheet**](https://github.com/Terryc21/Xcode-swift-CheatSheet-for-Beginners) | More than 105 terms explained for beginners |
+
+Everything in one place: [github.com/Terryc21](https://github.com/Terryc21).
 
 ---
 
-## Related skills
+## Privacy
 
-[**bug-echo**](https://github.com/Terryc21/bug-echo): find the same bug elsewhere after a fix ·
-[**bug-prospector**](https://github.com/Terryc21/bug-prospector): hunt for bugs before a release ·
-[**workflow-audit**](https://github.com/Terryc21/workflow-audit): trace SwiftUI behavior ·
-[**unforget**](https://github.com/Terryc21/unforget): a one-file list of deferred work ·
-[**time-bomb**](https://github.com/Terryc21/time-bomb): Swift code that crashes on aged data ·
-[**ui-enhancer**](https://github.com/Terryc21/ui-enhancer): screen-by-screen SwiftUI review ·
-[**prompter**](https://github.com/Terryc21/prompter): rewrite prompts before running them ·
-[**skill-reviewer**](https://github.com/Terryc21/skill-reviewer): candid reviews of other skills
+tutorial-creator collects no data of its own. It has no server, no accounts, no telemetry and no analytics, and it sends nothing to its author. It reads the source files you choose and writes tutorials, a project config and session notes (`.claude/tutorial-config.yaml` and `.claude/tutorial-sessions/`) in your project, plus a project registry at `~/.claude/tutorial-creator/registry.yaml`. If you give it a web page as a source, it fetches that page using Claude's web fetch tool; otherwise it makes no network requests. Anything it saves stays on your own machine. What you ask it to read is processed by Claude in your own session, under your own Anthropic terms and settings. Anthropic's plugin directory may show the author aggregate install counts; those come from the directory, not from the plugin.
 
 ---
 
-## Also
+## License and credits
 
-- **[USAGE.md](USAGE.md):** every command and setting
-- **[CHANGELOG.md](CHANGELOG.md):** what changed, and the 1.1 → 2.0 notes
-- **History:** this repo was once `code-smarter` and held two skills. `prompter` moved to
-  [its own repo](https://github.com/Terryc21/prompter), and the repo was renamed to match
-  the skill. Old links still redirect.
+Apache 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Changes are listed in the
+[CHANGELOG](CHANGELOG.md).
+
+This repo was once `code-smarter` and held two skills. `prompter` moved to
+[its own repo](https://github.com/Terryc21/prompter), and this one was renamed to match the
+skill. Old links still redirect.
 
 <p>
 <a href="https://darkroastcoding.com/"><picture>
@@ -235,14 +343,8 @@ Pull requests welcome. For anything substantial, open a Discussion first.
 </picture></a>
 </p>
 
-**Terry Nyberg**, [Dark Roast Coding LLC](https://darkroastcoding.com/). If this helped you get
-fluent on a real codebase, [a coffee](https://buymeacoffee.com/stuffolio) is appreciated,
-though a note about how it went on a non-Swift project is worth more.
+**Terry Nyberg**, [Dark Roast Coding LLC](https://darkroastcoding.com/). If this helped you
+understand your own code, [a coffee](https://buymeacoffee.com/stuffolio) is appreciated, though
+a note about how it went on a non-Swift project is worth more.
 
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-FFDD00?style=flat&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/stuffolio)
-
-Apache 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
-
-## Privacy
-
-tutorial-creator collects no data of its own. It has no server, no accounts, no telemetry and no analytics, and it sends nothing to its author. It reads the source files you choose and writes tutorials, a project config and session notes (`.claude/tutorial-config.yaml` and `.claude/tutorial-sessions/`) in your project, plus a project registry at `~/.claude/tutorial-creator/registry.yaml`. If you give it a web page as a source, it fetches that page using Claude's web fetch tool; otherwise it makes no network requests. Anything it saves stays on your own machine. What you ask it to read is processed by Claude in your own session, under your own Anthropic terms and settings. Anthropic's plugin directory may show the author aggregate install counts; those come from the directory, not from the plugin.

@@ -8,6 +8,10 @@ All notable changes to `tutorial-creator` are documented here. This project adhe
 
 - **Codex support.** The skill documents Codex installation and `$tutorial-creator` invocation while sharing the existing learning-history paths with Claude Code.
 
+### Changed
+
+- **The README has simpler install steps**, with one block to copy for each way to install: inside Claude Code, from a terminal, or by cloning from GitHub. Cloning no longer needs a separate link step, and the Codex steps use the folder Codex now documents, `~/.agents/skills`.
+
 ## [2.1.2] — 2026-09-30
 
 ### Fixed
