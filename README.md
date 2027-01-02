@@ -78,8 +78,11 @@ You should see a menu asking what you want to do.
 <details>
 <summary><strong>Update or remove it</strong></summary>
 
-If you installed it from inside Claude Code or with `claude plugin install`, run one of these in
-your terminal:
+Use the commands that match how you installed it. They only work on a copy you already have, so
+if you're new here, start with [Install](#install).
+
+**If you installed it from inside Claude Code or with `claude plugin install`,** run one of these
+in your terminal:
 
 ```bash
 # Update
@@ -89,12 +92,16 @@ claude plugin update tutorial-creator@tutorial-creator
 claude plugin uninstall tutorial-creator@tutorial-creator
 ```
 
-If you cloned it, this updates it. To remove it, delete the
-`~/.claude/skills/tutorial-creator` folder.
+If you see `Plugin "tutorial-creator" not found`, your copy wasn't installed this way. Try the
+next one.
+
+**If you cloned it or linked it into your skills folder,** this updates it:
 
 ```bash
 git -C ~/.claude/skills/tutorial-creator pull
 ```
+
+To remove it, delete `tutorial-creator` from your `~/.claude/skills` folder.
 
 Restart Claude Code afterwards. Removing the skill doesn't touch the lessons it wrote.
 
